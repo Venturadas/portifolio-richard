@@ -13,5 +13,5 @@ HTML, CSS e JavaScript puros, publicado na Vercel.
 
 ## Contato
 - E-mail: richardsamiaventura@gmail.com
-- LinkedIn: [linkedin.com/in/richard-samia-ventura](https://www.linkedin.com/in/richard-samia-ventura)
+- LinkedIn: [linkedin.com/in/richard-samia-ventura-1358432a8](https://www.linkedin.com/in/richard-samia-ventura-1358432a8)
 - GitHub: [github.com/Venturadas](https://github.com/Venturadas)
