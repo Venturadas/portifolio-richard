@@ -3,9 +3,8 @@
 Portfólio de Richard Samia Ventura, estudante de Análise e Desenvolvimento de Sistemas (UNIMES), com foco em desenvolvimento back-end (Java e Spring Boot) e segurança da informação.
 
 ## Projetos em destaque
-- **Painel de Caminhões**: Java, Spring Boot, HTML, CSS e JavaScript
+- **Painel de Caminhões**: Java, Spring Boot, Supabase, HTML, CSS e JavaScript ([matriz-log.onrender.com](https://matriz-log.onrender.com))
 - **Controle de Gastos**: Java, HTML, CSS, JavaScript e Vercel
-- **NuvLink**: Next.js, TypeScript e API do Mercado Pago
 - **One Impermeabilização**: Astro, HTML, CSS, JavaScript e Vercel
 
 ## Tecnologias do site
