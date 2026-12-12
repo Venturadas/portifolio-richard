@@ -197,7 +197,7 @@ footer{background:var(--hero);color:#9b8573;border-top:1px solid #33241a;padding
 <section id="projetos" class="band">
   <div class="wrap">
     <h2 class="rv">Projetos</h2>
-    <p class="lead rv">APIs em Java com Spring Boot e um site institucional no ar para um cliente real.</p>
+    <p class="lead rv">APIs em Java com Spring Boot, um cardápio online em uso profissional e um site institucional no ar para um cliente real.</p>
     <div class="proj">
       <article class="pc p1 tilt">
         <h3>Painel de Caminhões</h3>
@@ -215,17 +215,18 @@ footer{background:var(--hero);color:#9b8573;border-top:1px solid #33241a;padding
         <div class="links"><a data-link="siteMatriz" href="#">Ver site no ar ↗</a><a data-link="repoMatriz" href="#">Código no GitHub ↗</a></div>
       </article>
       <article class="pc p2 tilt">
-        <h3>Controle de Gastos</h3>
-        <p>API REST com CRUD de receitas e despesas por categoria, cálculo do saldo mensal e filtro por período.</p>
-        <div class="pay" aria-label="Ilustração do saldo mensal">
-          <div class="opt on">Saldo de dezembro <small style="color:#f89820;font-weight:700">R$ 1.240,00</small></div>
-          <div class="opt">Receitas <small>+ R$ 3.100,00</small></div>
-          <div class="opt">Despesas <small>− R$ 1.860,00</small></div>
-          <div class="st"><i></i>GET /api/saldo?mes=12 → 200 OK</div>
+        <h3>Cardápio Docerias Day</h3>
+        <p>Cardápio online separado para uso profissional de uma confeitaria. Tem banco de dados PostgreSQL no Supabase e área administrativa com login para cadastrar, editar e excluir doces.</p>
+        <!-- Ilustração do cardápio: abas e itens de exemplo -->
+        <div class="pay" aria-label="Ilustração do cardápio">
+          <div class="opt on">Disponível hoje <small style="color:#f89820;font-weight:700">Brigadeiro gourmet</small></div>
+          <div class="opt">Encomendas <small>Bolos e kits</small></div>
+          <div class="opt">Especiais da Day <small>Edição limitada</small></div>
+          <div class="st"><i></i>RLS ativo · só a Day escreve no banco</div>
         </div>
-        <p class="note">Valores de exemplo.</p>
-        <ul class="tags"><li>Java</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-        <div class="links"><a data-link="github" href="#">Ver no GitHub ↗</a></div>
+        <p class="note">Testes de segurança aplicados: regras de acesso no banco (Row Level Security) e cabeçalhos de proteção (CSP e anti-clickjacking).</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li></ul>
+        <div class="links"><a data-link="siteDocinhos" href="#">Ver cardápio no ar ↗</a></div>
       </article>
       <article class="pc p3 tilt">
         <div class="site">
@@ -307,7 +308,8 @@ const CONFIG={
   linkedin:'https://www.linkedin.com/in/richard-samia-ventura-1358432a8',
   whatsapp:'https://wa.me/5513992062197',
   repoMatriz:'https://github.com/Venturadas/matriz-log',
-  siteMatriz:'https://matriz-log.onrender.com'
+  siteMatriz:'https://matriz-log.onrender.com',
+  siteDocinhos:'https://docerias-day.pages.dev'
 };
 /* Linha do tempo da seção Trajetória */
 const TIMELINE=[
