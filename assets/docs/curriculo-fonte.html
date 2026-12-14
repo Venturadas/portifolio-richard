@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  FONTE DO CURRÍCULO EM PDF
+  Este HTML é a "fonte" do arquivo curriculo-richard-samia-ventura.pdf.
+  Para atualizar o currículo: edite o texto aqui e gere o PDF de novo
+  (no navegador: Ctrl+P > Salvar como PDF, tamanho A4, sem cabeçalho/rodapé, margens "Nenhuma").
+  O layout é de uma coluna, sem tabelas nem imagens, para os sistemas de vaga (ATS) conseguirem ler.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo – Richard Samia Ventura</title>
+<meta name="author" content="Richard Samia Ventura">
+<style>
+/* Página A4 com margens de documento; Carlito é a mesma métrica do Calibri */
+@page{size:A4;margin:16mm 18mm 16mm 18mm}
+body{margin:0;font:10.5pt/1.4 Carlito,Calibri,Arial,sans-serif;color:#111}
+a{color:inherit}
+/* cabeçalho centralizado: nome, título e contatos */
+header{text-align:center;margin-bottom:10pt}
+h1{font-size:18pt;margin:0 0 4pt}
+.sub{font-weight:700;font-size:9.5pt;margin:0 0 4pt}
+.contato{font-size:9pt;margin:0}
+/* título de seção com linha embaixo */
+h2{font-size:10.5pt;text-transform:uppercase;margin:12pt 0 6pt;padding-bottom:3pt;border-bottom:1px solid #111}
+p{margin:0 0 4pt}
+.proj{margin-bottom:6pt}
+.proj p{margin:0}
+.stack{font-style:italic;font-size:10pt}
+</style>
+</head>
+<body>
+<header>
+  <h1>Richard Samia Ventura</h1>
+  <p class="sub">Estudante de Análise e Desenvolvimento de Sistemas · Back-end Java | Segurança da Informação</p>
+  <p class="contato">Santos – SP &nbsp;·&nbsp; (13) 99206-2197 &nbsp;·&nbsp; <a href="mailto:richardsamiaventura@gmail.com">richardsamiaventura@gmail.com</a></p>
+  <p class="contato"><a href="https://www.linkedin.com/in/richard-samia-ventura-1358432a8">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/Venturadas">github.com/Venturadas</a> &nbsp;·&nbsp; <a href="https://portfolio-richard-smoky.vercel.app">portfolio-richard-smoky.vercel.app</a></p>
+</header>
+
+<h2>Resumo profissional</h2>
+<p>Estudante de Análise e Desenvolvimento de Sistemas em busca do primeiro estágio em desenvolvimento back-end ou segurança da informação. Desenvolvo APIs REST com Java e Spring Boot, integradas a bancos de dados SQL, e uso Linux, Bash e Git/GitHub no dia a dia dos meus projetos. Trago do serviço militar e da área administrativa disciplina, organização e trabalho em equipe.</p>
+
+<h2>Formação</h2>
+<p><b>Análise e Desenvolvimento de Sistemas</b> – UNIMES &nbsp;·&nbsp; Cursando (conclusão prevista: meados de 2027)</p>
+<p><b>Técnico em Administração</b> – Senac Santos &nbsp;·&nbsp; Concluído</p>
+
+<h2>Competências técnicas</h2>
+<p><b>Linguagens:</b> Java, Python, JavaScript, PHP, C</p>
+<p><b>Back-end:</b> Spring Boot, API REST, SQL (básico)</p>
+<p><b>Ferramentas:</b> Git, GitHub, Linux, Bash, Docker</p>
+<p><b>Suporte:</b> Hardware (montagem e manutenção), redes (IP e DNS)</p>
+
+<h2>Projetos</h2>
+<div class="proj">
+  <p><b>Painel de Consulta de Caminhões</b> · <a href="https://matriz-log.onrender.com">matriz-log.onrender.com</a></p>
+  <p class="stack">Java, Spring Boot, Supabase (PostgreSQL), Docker, Render, HTML, CSS, JavaScript</p>
+  <p>Painel para empresa de logística que busca os dados de um caminhão pela placa (modelo, km rodados, eixos, status de bloqueio) através de uma API REST. Publicado no Render com Docker.</p>
+</div>
+<div class="proj">
+  <p><b>Cardápio Online – Docerias Day</b> · <a href="https://docinhos-day.richardsamiaventura.workers.dev">docinhos-day.richardsamiaventura.workers.dev</a></p>
+  <p class="stack">HTML, CSS, JavaScript, Supabase (PostgreSQL, Auth e Storage), Cloudflare Workers</p>
+  <p>Cardápio online separado para uso profissional de uma confeitaria, com banco de dados PostgreSQL e área administrativa com login para cadastrar, editar e excluir produtos. Testes de segurança aplicados: regras de acesso no banco (Row Level Security) e cabeçalhos de proteção (CSP e anti-clickjacking).</p>
+</div>
+<div class="proj">
+  <p><b>One Impermeabilização</b> · <a href="https://one-impermeabilizacao.vercel.app">one-impermeabilizacao.vercel.app</a></p>
+  <p class="stack">Astro, HTML, CSS, JavaScript, Vercel</p>
+  <p>Site institucional responsivo para empresa de impermeabilização, com galeria de obras (antes, durante e depois) filtrável por serviço e imagens otimizadas em WebP.</p>
+</div>
+
+<h2>Experiência profissional</h2>
+<p><b>NR Administração</b> – Auxiliar Administrativo &nbsp;·&nbsp; 2026 – atual</p>
+<p><b>Exército Brasileiro</b> – Serviço Militar Obrigatório (1 ano) &nbsp;·&nbsp; 2025 – 2026</p>
+<p><b>NR Administração</b> – Auxiliar Administrativo &nbsp;·&nbsp; 2024 – 2025</p>
+</body>
+</html>
