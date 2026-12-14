@@ -45,7 +45,7 @@ main h2{font-size:clamp(32px,5vw,52px);font-weight:700;margin-bottom:16px}
 .name span{display:inline-block;white-space:nowrap}
 .name .o{color:#f89820}
 .role{font-size:clamp(18px,2vw,22px);color:#e9d8c4;max-width:34ch;margin:22px 0 28px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .2s}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .2s}
 .btn.pri{background:#f89820;color:#120b07}
 .btn.pri:hover{background:#ffb44d}
 .btn.sec{border:1.5px solid rgba(246,235,221,.35);color:#f6ebdd}
@@ -70,12 +70,73 @@ main h2{font-size:clamp(32px,5vw,52px);font-weight:700;margin-bottom:16px}
 #nav ul a{display:block;padding:10px 14px;border-radius:999px;color:#e9d8c4;text-decoration:none;font-weight:600;font-size:15px}
 #nav ul a:hover{background:rgba(248,152,32,.14);color:#f89820}
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#e76f00,#f89820,#7aa6c8);z-index:60}
-/* marquee */
-.mq{background:#f89820;color:#120b07;overflow:hidden;padding:18px 0;border-block:1px solid #e76f00}
-.mq .row{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite;font:700 clamp(20px,2.6vw,30px) Unbounded,sans-serif;white-space:nowrap}
-.mq .row span{display:flex;align-items:center;gap:48px}
-.mq .row span::after{content:"";width:12px;height:12px;border-radius:50%;background:#120b07}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* ===== Java | Python: tela dividida com parallax =====
+   COMO FUNCIONA: a seção é bem alta (280svh) e o palco (.stage) fica "grudado" na tela
+   com position:sticky. Enquanto a pessoa rola, o JS move cada camada numa velocidade
+   diferente (parallax) e entorta a costura do meio usando as variáveis --a e --b.
+   Desktop: Java à esquerda, Python à direita. Celular: Java em cima, Python embaixo. */
+.duo{position:relative;height:280svh;--a:50%;--b:50%;background:#120b07}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+/* Cada lado ocupa a tela inteira, mas o clip-path recorta só a sua metade.
+   Assim a divisão pode ficar inclinada sem buracos entre os dois lados. */
+.pane{position:absolute;inset:0;overflow:hidden}
+.pane.j{background:radial-gradient(80% 70% at 22% 40%,#2a170b,#120b07 70%);color:#f6ebdd;clip-path:polygon(0 0,var(--a) 0,var(--b) 100%,0 100%)}
+.pane.p{background:radial-gradient(80% 70% at 78% 60%,#13283d,#0a141f 70%);color:#e6eef6;clip-path:polygon(var(--a) 0,100% 0,100% 100%,var(--b) 100%)}
+/* textura de fundo: pontos no Java, listras finas no Python (camada mais lenta) */
+.pat{position:absolute;inset:-20% -4%;pointer-events:none}
+.j .pat{background:radial-gradient(rgba(248,152,32,.2) 1.2px,transparent 1.6px) 0 0/26px 26px}
+.p .pat{background:repeating-linear-gradient(135deg,rgba(255,212,59,.06) 0 1px,transparent 1px 22px)}
+/* palavra gigante só com contorno: a camada mais rápida, dá a sensação de profundidade */
+.giant{position:absolute;top:0;font:800 17vw/.82 Unbounded,sans-serif;letter-spacing:-.04em;color:transparent;writing-mode:vertical-rl;white-space:nowrap;pointer-events:none;user-select:none}
+.giant span{display:block}
+.j .giant{left:-1vw;-webkit-text-stroke:1.5px rgba(248,152,32,.38)}
+.j .giant span{transform:rotate(180deg)}
+.p .giant{right:-1vw;-webkit-text-stroke:1.5px rgba(255,212,59,.3)}
+/* conteúdo de cada lado: Java alinhado à esquerda, Python espelhado à direita */
+.in{position:absolute;top:0;bottom:0;width:50%;display:flex;flex-direction:column;justify-content:center;gap:44px;padding:96px clamp(24px,5vw,80px) 48px}
+.j .in{left:0}
+.p .in{right:0;align-items:flex-end;text-align:right}
+.head{display:flex;flex-direction:column;gap:14px}
+.p .head{align-items:flex-end}
+.kick{margin:0;font:600 13px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.j .kick{color:#f89820}.p .kick{color:#ffd43b}
+.duo .ttl{font-size:clamp(40px,min(7.5vw,12vh),112px);font-weight:800;line-height:.9;margin:0}
+.duo .ttl em{font-style:normal}
+.j .ttl em{color:#f89820}.p .ttl em{color:#ffd43b}
+.desc{margin:0;max-width:34ch;font-size:clamp(16px,1.4vw,19px);opacity:.8}
+.duo .code{width:min(100%,460px);font-size:clamp(11px,1.05vw,14px);text-align:left}
+.p .code{background:#08111a;border-color:#1d3347;color:#dbe7f2}
+.p .code .k{color:#ffd43b}.p .code .a{color:#79b4e6}.p .code .s{color:#e9c98b}
+/* pedacinhos de código soltos, cada um com uma velocidade (data-speed) */
+.tok{position:absolute;font:600 clamp(14px,1.4vw,20px) 'JetBrains Mono',monospace;opacity:.35;pointer-events:none;white-space:nowrap}
+.j .tok{color:#f89820}.p .tok{color:#ffd43b}
+/* costura do meio (SVG esticado na tela) e o selo "&" no centro */
+.seam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;filter:drop-shadow(0 0 6px rgba(246,235,221,.45))}
+.seam line{stroke:#f6ebdd;stroke-width:2;vector-effect:non-scaling-stroke}
+.amp{position:absolute;left:50%;top:50%;z-index:4;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;display:grid;place-items:center;font:800 26px Unbounded,sans-serif;color:#120b07;background:linear-gradient(90deg,#f89820 50%,#ffd43b 50%);box-shadow:0 0 0 6px rgba(18,11,7,.55),0 20px 40px -10px rgba(0,0,0,.6)}
+.amp span{display:block}
+/* telas médias: sem pedacinhos soltos para não brigar com o texto */
+@media(max-width:1099px){.tok{display:none}}
+/* celular e tablet em pé: a divisão vira horizontal */
+@media(max-width:767px){
+  .duo{height:220svh}
+  .pane.j{clip-path:polygon(0 0,100% 0,100% var(--b),0 var(--a))}
+  .pane.p{clip-path:polygon(0 var(--a),100% var(--b),100% 100%,0 100%)}
+  .in{width:100%;height:50%;gap:18px}
+  .j .in{top:0;bottom:auto;justify-content:flex-end;padding:76px 20px 34px}
+  .p .in{top:auto;bottom:0;justify-content:flex-start;padding:34px 20px 24px}
+  .head{gap:8px}
+  .kick{font-size:11px}
+  .giant{writing-mode:horizontal-tb;font-size:38vw;line-height:1}
+  .j .giant{top:64px;left:0}
+  .j .giant span{transform:none}
+  .p .giant{top:auto;bottom:0;right:auto;left:0}
+  .amp{width:52px;height:52px;margin:-26px 0 0 -26px;font-size:19px;background:linear-gradient(180deg,#f89820 50%,#ffd43b 50%)}
+}
+/* celular baixinho (ex.: 320x568): o código não cabe sem a costura cortar, então sai */
+@media(max-width:767px) and (max-height:620px){.duo .code{display:none}}
+/* celular deitado (pouca altura): esconde o código para caber o principal */
+@media(max-height:520px) and (min-width:768px){.duo .code{display:none}.in{padding-top:72px}}
 /* projetos */
 .proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:48px}
 .pc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px;transform-style:preserve-3d;transition:border-color .3s;overflow:hidden}
@@ -146,7 +207,7 @@ footer{background:var(--hero);color:#9b8573;border-top:1px solid #33241a;padding
 @media(max-width:1000px){.heroIn{grid-template-columns:minmax(0,1fr)}.term{justify-self:start}.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){#nav ul{display:none}.p1,.p2,.p3{grid-column:span 12}.site{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.heroIn{padding-top:52svh;padding-bottom:72px}.stk{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:minmax(0,1fr)}.meter .r{grid-template-columns:84px minmax(0,1fr)}.pc{padding:20px}#log{min-height:196px;font-size:12px}.tl::before{left:70px}.ev{grid-template-columns:56px minmax(0,1fr);gap:34px}.ev::after{left:63px}.ev .yr{font-size:20px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.duo{height:auto}.stage{position:relative}}
 </style>
 </head>
 <body class="font-body">
@@ -190,9 +251,52 @@ footer{background:var(--hero);color:#9b8573;border-top:1px solid #33241a;padding
   <a class="scrollHint" href="#projetos" aria-label="Rolar para projetos"></a>
 </section>
 
-<div class="mq" aria-label="Tecnologias">
-  <div class="row" aria-hidden="true"></div>
-</div>
+<!-- ===== Java | Python: tela dividida com parallax (substitui a antiga faixa laranja) =====
+     data-depth = quanto a camada segue o mouse (desktop); data-speed = velocidade na rolagem -->
+<section id="duo" class="duo" aria-label="Linguagens: Java e Python">
+  <div class="stage">
+    <!-- Lado Java: esquerda no desktop, em cima no celular -->
+    <div class="pane j">
+      <div class="pat" data-depth="10"></div>
+      <div class="giant" data-depth="40" aria-hidden="true"><span>JAVA</span></div>
+      <div class="in">
+        <span class="tok" data-speed="1.4" data-depth="70" style="top:16%;right:8%" aria-hidden="true">@Service</span>
+        <span class="tok" data-speed=".8" data-depth="55" style="bottom:14%;right:14%" aria-hidden="true">List&lt;T&gt;</span>
+        <span class="tok" data-speed="2" data-depth="85" style="top:42%;right:4%" aria-hidden="true">;</span>
+        <div class="head" data-depth="16">
+          <p class="kick">01 · linguagem principal</p>
+          <h2 class="ttl">Java<em>.</em></h2>
+          <p class="desc">Spring Boot, APIs REST e Docker.</p>
+        </div>
+<pre class="code" data-depth="26"><span class="a">@GetMapping</span>(<span class="s">"/{placa}"</span>)
+<span class="k">public</span> Caminhao buscar(String placa) {
+  <span class="k">return</span> service.buscar(placa);
+}</pre>
+      </div>
+    </div>
+    <!-- Lado Python: direita no desktop, embaixo no celular -->
+    <div class="pane p">
+      <div class="pat" data-depth="10"></div>
+      <div class="giant" data-depth="40" aria-hidden="true"><span>PYTHON</span></div>
+      <div class="in">
+        <span class="tok" data-speed="1.2" data-depth="70" style="top:18%;left:8%" aria-hidden="true">def</span>
+        <span class="tok" data-speed="1.8" data-depth="85" style="bottom:16%;left:5%" aria-hidden="true">import os</span>
+        <span class="tok" data-speed=".9" data-depth="55" style="top:46%;left:3%" aria-hidden="true">:</span>
+        <div class="head" data-depth="16">
+          <p class="kick">02 · segunda linguagem</p>
+          <h2 class="ttl">Python<em>.</em></h2>
+          <p class="desc">Scripts, automação e lógica.</p>
+        </div>
+<pre class="code" data-depth="26"><span class="k">for</span> linha <span class="k">in</span> <span class="a">open</span>(<span class="s">"app.log"</span>):
+    <span class="k">if</span> <span class="s">"ERRO"</span> <span class="k">in</span> linha:
+        <span class="a">print</span>(linha.strip())</pre>
+      </div>
+    </div>
+    <!-- Costura do meio: o JS muda as pontas da linha conforme a rolagem -->
+    <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100"/></svg>
+    <div class="amp" aria-hidden="true"><span>&amp;</span></div>
+  </div>
+</section>
 
 <section id="projetos" class="band">
   <div class="wrap">
@@ -325,8 +429,6 @@ const STACK=[
   {h:'Front e deploy',i:[['Astro'],['Next.js'],['HTML e CSS'],['Vercel']]},
   {h:'Ferramentas e suporte',i:[['Git e GitHub'],['Linux e Bash'],['Redes','IP, DNS'],['Hardware']]}
 ];
-/* Palavras da faixa laranja que rola */
-const MARQ=['Java','Spring Boot','API REST','SQL','Linux','Astro','Python','JavaScript','Git','Vercel','PHP','C'];
 
 const $=s=>document.querySelector(s);
 /* esc: evita que textos virem HTML (proteção contra injeção) */
@@ -340,7 +442,6 @@ $('#yr').textContent=new Date().getFullYear();
 const [first,...rest]=CONFIG.name.split(' ');
 $('#name').innerHTML=`<span>${esc(first)}</span><br><span>${esc(rest.join(' '))}<span class="o">.</span></span>`;
 
-$('.mq .row').innerHTML=[...MARQ,...MARQ].map(t=>`<span>${esc(t)}</span>`).join('');
 $('#tl').innerHTML=TIMELINE.map(e=>`<div class="ev rv"><div class="yr">${e.yr}</div><div><h3>${esc(e.t)}${e.now?'<span class="now">atual</span>':''}</h3><div class="org">${esc(e.o)}</div><p>${esc(e.d)}</p></div></div>`).join('');
 $('#stk').innerHTML=STACK.map(g=>`<div class="sk rv"><h3>${esc(g.h)}</h3><ul>${g.i.map(([n,s])=>`<li>${esc(n)}${s?`<small>${esc(s)}</small>`:''}</li>`).join('')}</ul></div>`).join('');
 const C=[['E-mail',CONFIG.email,'mail'],['LinkedIn',CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/,''),CONFIG.linkedin],['GitHub',CONFIG.github.replace(/^https?:\/\//,''),CONFIG.github],['WhatsApp','Chamar no WhatsApp',CONFIG.whatsapp]];
@@ -351,6 +452,24 @@ $('#mailBtn').addEventListener('click',async()=>{try{await navigator.clipboard.w
 
 /* chuva no mock do site */
 {let s=7,h='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<60;i++)h+=`<rect x="${(r()*600).toFixed(0)}" y="${(r()*300).toFixed(0)}" width="1.5" height="${(6+r()*10).toFixed(0)}" rx=".7"/>`;$('#drops').innerHTML=h}
+
+/* ===== Java | Python: costura do meio =====
+   seamAt(p) recebe o progresso da rolagem (0 a 1) e inclina a divisão:
+   sen(2πp) faz a linha tombar para um lado, voltar e tombar para o outro.
+   Funciona sem GSAP também (fica reta), e se ajusta quando a tela gira. */
+const duo=$('#duo'),seamLine=duo.querySelector('.seam line'),deskMQ=matchMedia('(min-width: 768px)');
+let seamP=0;
+const seamAt=p=>{
+  seamP=p;
+  const desk=deskMQ.matches,w=Math.sin(p*Math.PI*2)*(desk?7:5);
+  const a=50+w,b=50-w;
+  duo.style.setProperty('--a',a+'%');duo.style.setProperty('--b',b+'%');
+  // desktop: linha vertical (de cima para baixo); celular: horizontal (da esquerda para a direita)
+  const pts=desk?[a,0,b,100]:[0,a,100,b];
+  ['x1','y1','x2','y2'].forEach((k,i)=>seamLine.setAttribute(k,pts[i]));
+};
+seamAt(0);
+deskMQ.addEventListener('change',()=>seamAt(seamP));
 
 /* ===== terminal Spring Boot: escreve o log linha a linha ===== */
 {
@@ -448,6 +567,43 @@ gsap.from('#name > span',{yPercent:110,opacity:0,duration:1.1,ease:'expo.out',st
 gsap.from('.role,.heroIn .btn,.term',{y:30,opacity:0,duration:.9,ease:'power3.out',stagger:.08,delay:.45});
 gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.2}});
 gsap.to('.heroIn',{yPercent:-12,opacity:.3,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+/* ===== Java | Python: parallax =====
+   Lado Java sobe enquanto o lado Python desce (e vice-versa), cada camada numa velocidade.
+   gsap.matchMedia troca as animações entre desktop e celular e desfaz as antigas sozinho. */
+{
+  const tilt={trigger:'#duo',start:'top top',end:'bottom bottom',scrub:.6}; // só enquanto o palco está grudado
+  const full=()=>({trigger:'#duo',start:'top bottom',end:'bottom top',scrub:.8}); // da entrada à saída da seção
+  const proxy={p:0};
+  gsap.to(proxy,{p:1,ease:'none',onUpdate:()=>seamAt(proxy.p),scrollTrigger:{...tilt}});
+  gsap.to('.amp span',{rotate:360,ease:'none',scrollTrigger:{...tilt}});
+  const par=(t,from,to,st=full())=>gsap.fromTo(t,from,{...to,ease:'none',scrollTrigger:st});
+  gsap.matchMedia().add({desk:'(min-width: 768px)',fine:'(hover: hover) and (pointer: fine)'},ctx=>{
+    const {desk,fine}=ctx.conditions;
+    if(desk){
+      // palavras gigantes na vertical, em sentidos opostos
+      par('.j .giant',{yPercent:20},{yPercent:-70});
+      par('.p .giant',{yPercent:-70},{yPercent:20});
+      // cartões de código: movimento curto para nunca encostar no título
+      par('.j .code',{y:36},{y:-36},{...tilt});
+      par('.p .code',{y:-36},{y:36},{...tilt});
+      // pedacinhos soltos: cada um com sua velocidade (data-speed)
+      gsap.utils.toArray('.duo .tok').forEach(t=>{const s=+t.dataset.speed*220,d=t.closest('.j')?1:-1;par(t,{y:s*d},{y:-s*d})});
+    }else{
+      // celular: as palavras gigantes correm na horizontal, uma para cada lado
+      par('.j .giant',{xPercent:0},{xPercent:-50});
+      par('.p .giant',{xPercent:-50},{xPercent:0});
+    }
+    par('.j .pat',{yPercent:-8},{yPercent:8});
+    par('.p .pat',{yPercent:8},{yPercent:-8});
+    // mouse (só desktop com mouse): camadas mais "perto" (data-depth maior) andam mais
+    if(desk&&fine){
+      const layers=[...duo.querySelectorAll('[data-depth]')].map(el=>({d:+el.dataset.depth,x:gsap.quickTo(el,'x',{duration:.9,ease:'power3.out'})}));
+      const move=e=>{const nx=e.clientX/innerWidth-.5;layers.forEach(l=>l.x(-nx*l.d))};
+      duo.addEventListener('pointermove',move);
+      return ()=>duo.removeEventListener('pointermove',move);
+    }
+  });
+}
 gsap.utils.toArray('.rv,.pc').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
 }
 }
